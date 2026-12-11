@@ -1,6 +1,8 @@
 # SmartTourism-IoT: Simulasi Internet of Things Kawasan Wisata (Cisco Packet Tracer)
 
-Repositori ini berisi simulasi jaringan **Internet of Things (IoT)** untuk sebuah kawasan wisata pintar (*smart tourism*), dibuat dengan **Cisco Packet Tracer 9.0**. Simulasi memperlihatkan bagaimana sensor di lapangan mengirim data ke server, bagaimana server menjalankan aturan otomatis, dan bagaimana pengelola memantau semuanya melalui dasbor.
+Repositori ini berisi simulasi jaringan **Internet of Things (IoT)** untuk sebuah kawasan wisata pintar (*smart tourism*), dibuat dengan **Cisco Packet Tracer 9.0**. Simulasi memperlihatkan bagaimana sensor di lapangan mengirim data ke server, bagaimana server menjalankan aturan otomatis, dan bagaimana pengelola memantau semuanya melalui portal web dan dasbor.
+
+![Portal web kawasan wisata](images/06-portal-beranda.jpg)
 
 Simulasi ini dipakai sebagai contoh spesifik dalam buku *Sistem Informasi Manajemen* (BUKU SIM), subbab 2.12 *Internet of Things dalam Sistem Informasi* dan subbab 7.23 *Internet of Things dan Smart Organization*.
 
@@ -16,6 +18,8 @@ Simulasi ini dipakai sebagai contoh spesifik dalam buku *Sistem Informasi Manaje
 | `images/03-aturan-otomatis.jpg` | Halaman *Conditions* berisi 6 aturan otomatis |
 | `images/04-arsitektur-berlapis.png` | Arsitektur empat lapisan IoT kawasan wisata |
 | `images/05-alur-aturan-otomatis.png` | Alur sensor, kondisi, dan aktuator |
+| `images/06-portal-beranda.jpg`, `images/07-portal-tabel.jpg` | Tampilan portal web `portal.smarttourism.local` |
+| `web/index.html`, `web/banner.jpg` | Sumber halaman portal yang dipasang di Server Portal Wisata |
 | `docs/ALUR-SISTEM.md` | Panduan alur sistem untuk pemula (diagram Mermaid) |
 
 ## Skenario
@@ -45,6 +49,7 @@ Sebuah kawasan wisata dibagi menjadi tiga zona: **Zona Gerbang** (tiket dan pint
 | Jaringan | Switch Inti, Switch Zona Gerbang | 2960-24TT | Kabel |
 | Jaringan | AP Pusat Informasi, AP Zona Atraksi, AP Zona Taman | AccessPoint-PT | Kabel ke Switch Inti |
 | Pemrosesan | Server IoT Wisata | Server-PT | Kabel ke Switch Inti |
+| Aplikasi | Server Portal Wisata (portal web) | Server-PT | Kabel ke Switch Inti |
 | Aplikasi | PC Pusat Kendali | PC-PT | Kabel ke Switch Inti |
 | Aplikasi | Tablet Petugas | TabletPC-PT | Wi-Fi |
 
@@ -55,11 +60,18 @@ Sebuah kawasan wisata dibagi menjadi tiga zona: **Zona Gerbang** (tiket dan pint
 | Jaringan kawasan | 192.168.10.0/24 |
 | Router (gerbang bawaan) | 192.168.10.1 |
 | Server IoT Wisata (statis) | 192.168.10.10 |
+| Server Portal Wisata (statis) | 192.168.10.11 |
 | *Pool* DHCP | mulai 192.168.10.100, maksimal 100 alamat |
-| DNS | `smarttourism.local` → 192.168.10.10 |
+| DNS | `smarttourism.local` → 192.168.10.10 (dasbor IoT), `portal.smarttourism.local` → 192.168.10.11 (portal) |
 | SSID Wi-Fi | `SmartTourism-IoT` |
 
 Server IoT Wisata menjalankan layanan DHCP, DNS, dan *IoT Registration Server*. Semua perangkat lain memperoleh alamat dari DHCP.
+
+## Portal web
+
+Dasbor IoT bawaan Packet Tracer tidak dapat diubah tampilannya, sehingga simulasi menambahkan **Server Portal Wisata** dengan layanan HTTP. Halamannya (`web/index.html`) berisi banner, menu navigasi, kartu ringkasan, informasi zona, tabel perangkat dan jaringan, tabel aturan otomatis, serta tautan ke dasbor IoT. Gambar banner harus berformat JPG karena peramban Packet Tracer tidak menampilkan PNG di dalam halaman.
+
+![Tabel perangkat dan aturan](images/07-portal-tabel.jpg)
 
 ## Aturan otomatis (IoT Conditions)
 
@@ -79,8 +91,8 @@ Server IoT Wisata menjalankan layanan DHCP, DNS, dan *IoT Registration Server*. 
 1. Pasang **Cisco Packet Tracer 9.0** (unduh dari Cisco Networking Academy).
 2. Buka `SmartTourism-IoT.pkt`.
 3. Klik tombol **Fast Forward Time** beberapa kali agar DHCP dan registrasi perangkat selesai.
-4. Klik **PC Pusat Kendali** → *Desktop* → *Web Browser*, buka `http://smarttourism.local`.
-5. Masuk dengan akun simulasi `pengelola` / `wisata2026`. Halaman *Home* menampilkan sembilan perangkat; titik hijau berarti perangkat aktif.
+4. Klik **PC Pusat Kendali** → *Desktop* → *Web Browser*, buka `http://portal.smarttourism.local`. Portal menampilkan ringkasan kawasan, zona, perangkat, dan aturan otomatis. Bila banner belum tampil, buka sekali lagi `http://portal.smarttourism.local/index.html`.
+5. Klik **Buka Dasbor IoT** (atau buka `http://smarttourism.local`), lalu masuk dengan akun simulasi `pengelola` / `wisata2026`. Halaman *Home* menampilkan sembilan perangkat; titik hijau berarti perangkat aktif.
 6. Uji skenario:
    - Tahan **Alt** (Windows/Linux) atau **Option** (macOS) lalu klik **Sensor Kepadatan** untuk memicu deteksi pengunjung. Lampu Pintar menyala penuh.
    - Seret **Kartu Tiket Wisatawan** ke **Pembaca Tiket RFID**. Gerbang Pintar terbuka. Ubah Card ID kartu menjadi angka lain untuk melihat gerbang terkunci.

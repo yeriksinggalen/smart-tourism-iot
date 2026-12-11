@@ -1,0 +1,49 @@
+<html><head><title>Portal Kawasan Wisata Pintar</title></head>
+<body bgcolor="#EEF3F7">
+<table width="900" align="center" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+<tr><td><img src="banner.jpg" width="900" height="170"></td></tr>
+<tr><td bgcolor="#1F4E79"><table cellpadding="8"><tr>
+<td><font color="#FFFFFF"><b>Beranda</b></font></td>
+<td><a href="http://smarttourism.local"><font color="#FFFFFF">Dasbor IoT</font></a></td>
+<td><a href="#zona"><font color="#FFFFFF">Zona</font></a></td>
+<td><a href="#perangkat"><font color="#FFFFFF">Perangkat</font></a></td>
+<td><a href="#aturan"><font color="#FFFFFF">Aturan Otomatis</font></a></td>
+</tr></table></td></tr>
+<tr><td><table width="100%" cellpadding="14"><tr><td>
+<h2><font color="#1F4E79">Selamat datang di Pusat Kendali</font></h2>
+<p>Portal ini merangkum kondisi kawasan wisata yang dipantau oleh sensor <i>Internet of Things</i>. Data kepadatan, kualitas udara, suhu, dan tiket masuk dikirim ke Server IoT Wisata, lalu aturan otomatis menyalakan lampu, kipas, sirene, atau membuka gerbang.</p>
+<table width="100%" cellpadding="10" cellspacing="8"><tr>
+<td bgcolor="#D5E8D4" align="center"><font size="6" color="#2E7D32"><b>9</b></font><br>perangkat IoT terdaftar</td>
+<td bgcolor="#DAE8FC" align="center"><font size="6" color="#1F4E79"><b>3</b></font><br>zona kawasan</td>
+<td bgcolor="#FFF2CC" align="center"><font size="6" color="#B7791F"><b>6</b></font><br>aturan otomatis aktif</td>
+<td bgcolor="#E1D5E7" align="center"><font size="6" color="#6A1B9A"><b>24/7</b></font><br>pemantauan waktu nyata</td>
+</tr></table>
+<p align="center"><a href="http://smarttourism.local"><b>Buka Dasbor IoT &raquo;</b></a> &nbsp; (masuk dengan akun pengelola)</p>
+<a name="zona"></a><h3><font color="#1F4E79">Zona Kawasan</font></h3>
+<table width="100%" cellpadding="10" cellspacing="8"><tr valign="top">
+<td bgcolor="#F5F8FB" width="33%"><b><font color="#1F4E79">Zona Gerbang</font></b><br>Pembaca tiket RFID, gerbang pintar, dan kamera gerbang.</td>
+<td bgcolor="#F5F8FB" width="33%"><b><font color="#1F4E79">Zona Atraksi</font></b><br>Sensor kepadatan, sensor CO2, lampu pintar, dan kipas ventilasi.</td>
+<td bgcolor="#F5F8FB" width="33%"><b><font color="#1F4E79">Zona Taman</font></b><br>Sensor suhu dan kelembapan serta sirene peringatan.</td>
+</tr></table>
+<a name="perangkat"></a><h3><font color="#1F4E79">Perangkat dan Jaringan</font></h3>
+<table width="100%" border="1" cellpadding="6" cellspacing="0" bordercolor="#C9D6E3">
+<tr bgcolor="#1F4E79"><td><font color="#FFFFFF"><b>Komponen</b></font></td><td><font color="#FFFFFF"><b>Alamat</b></font></td><td><font color="#FFFFFF"><b>Fungsi</b></font></td></tr>
+<tr><td>Router Kawasan</td><td>192.168.10.1</td><td>Gerbang jaringan kawasan</td></tr>
+<tr bgcolor="#F5F8FB"><td>Server IoT Wisata</td><td>192.168.10.10</td><td>Registrasi IoT, DHCP, DNS</td></tr>
+<tr><td>Server Portal Wisata</td><td>192.168.10.11</td><td>Halaman portal ini</td></tr>
+<tr bgcolor="#F5F8FB"><td>3 Access Point</td><td>SSID SmartTourism-IoT</td><td>Wi-Fi untuk sensor dan aktuator</td></tr>
+<tr><td>Perangkat IoT</td><td>DHCP 192.168.10.100 ke atas</td><td>Sensor dan aktuator lapangan</td></tr>
+</table>
+<a name="aturan"></a><h3><font color="#1F4E79">Aturan Otomatis</font></h3>
+<table width="100%" border="1" cellpadding="6" cellspacing="0" bordercolor="#C9D6E3">
+<tr bgcolor="#1F4E79"><td><font color="#FFFFFF"><b>Jika</b></font></td><td><font color="#FFFFFF"><b>Maka</b></font></td></tr>
+<tr><td>Pengunjung terdeteksi</td><td>Lampu Pintar menyala penuh</td></tr>
+<tr bgcolor="#F5F8FB"><td>Area sepi</td><td>Lampu Pintar diredupkan</td></tr>
+<tr><td>Alarm CO2 aktif</td><td>Kipas cepat dan sirene menyala</td></tr>
+<tr bgcolor="#F5F8FB"><td>CO2 normal</td><td>Kipas pelan dan sirene mati</td></tr>
+<tr><td>Tiket RFID valid</td><td>Gerbang terbuka</td></tr>
+<tr bgcolor="#F5F8FB"><td>Tiket tidak valid</td><td>Gerbang terkunci</td></tr>
+</table>
+</td></tr></table></td></tr>
+<tr><td bgcolor="#1F4E79" align="center"><font color="#FFFFFF" size="2">&nbsp;<br>Simulasi SmartTourism-IoT, Cisco Packet Tracer 9.0. Akun dan jaringan hanya untuk pembelajaran.<br>&nbsp;</font></td></tr>
+</table></body></html>
