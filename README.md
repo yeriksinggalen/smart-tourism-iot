@@ -1,5 +1,14 @@
 # SmartTourism-IoT: Simulasi Internet of Things Kawasan Wisata (Cisco Packet Tracer)
 
+<p align="center">
+  <a href="https://yeriksinggalen.github.io/karya-inovasi/smart-tourism-iot/"><img alt="Coba Versi Online" src="https://img.shields.io/badge/Coba%20Versi%20Online-Buka%20Simulasi-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <b>Versi online:</b> <a href="https://yeriksinggalen.github.io/karya-inovasi/smart-tourism-iot/">https://yeriksinggalen.github.io/karya-inovasi/smart-tourism-iot/</a><br>
+  <sub>Latihan aturan otomatis di portal Karya Inovasi, dapat dibuka langsung di peramban tanpa instalasi dan tanpa login. Simulasi lengkap tetap dijalankan dengan Cisco Packet Tracer 9.0.</sub>
+</p>
+
 Repositori ini berisi simulasi jaringan **Internet of Things (IoT)** untuk sebuah kawasan wisata pintar (*smart tourism*), dibuat dengan **Cisco Packet Tracer 9.0**. Simulasi memperlihatkan bagaimana sensor di lapangan mengirim data ke server, bagaimana server menjalankan aturan otomatis, dan bagaimana pengelola memantau semuanya melalui portal web dan dasbor.
 
 ![Portal web kawasan wisata](images/06-portal-beranda.jpg)
